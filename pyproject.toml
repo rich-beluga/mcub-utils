@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcub-utils"
+dynamic = ["version"]
+description = "core utils for MCUB userbot"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "hairpin01" },
+    { name = "rich_beluga" },
+]
+dependencies = [
+    "telethon_mcub",
+    "PyYAML",
+]
+[tool.hatch.version]
+path = "mcub_utils/__version__.py"
+
+[project.optional-dependencies]
+
+[project.urls]
+Repository = "https://github.com/rich-beluga/mcub-utils"
+Issues = "https://github.com/rich-beluga/mcub-utils/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcub_utils"]
