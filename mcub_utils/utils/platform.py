@@ -272,7 +272,7 @@ class PlatformDetector:
 
         names = {
             "termux": "📱 Termux (Android)",
-            "droidspaces": "📦 DroidSpaces Container"
+            "droidspaces": "📦 DroidSpaces Container",
             "wsl": "🪟 Windows Subsystem for Linux",
             "wsl2": "🪟 Windows Subsystem for Linux 2",
             "docker": "🐳 Docker Container",
