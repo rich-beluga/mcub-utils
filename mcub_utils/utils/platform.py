@@ -24,11 +24,15 @@ class PlatformDetector:
         Detects the current platform
 
         Returns:
-            str: Platform name (termux, wsl, vds, macos, windows, linux, unknown)
+            str: Platform name (termux, droidspaces, wsl, vds, macos, windows, linux, unknown)
         """
         # Check for Termux
         if self._is_termux():
             return "termux"
+
+		# check for DroidSpaces (lxc-style container manager for Android)
+		if self._is_droidspaces():
+			return "droidspaces"
 
         # Check for WSL (Windows Subsystem for Linux)
         if self._is_wsl():
@@ -88,6 +92,16 @@ class PlatformDetector:
             pass
 
         return False
+
+	def _is_droidspaces(self):
+		"""checks if running in DroidSpaces container"""
+		droidspaces_paths = [
+			"/data/local/Droidspaces/Logs", # container log file (e.g. /data/local/Droidspaces/Logs/test-container/log)
+			"/etc/droidspaces",				# automatically created on first container start
+		]
+		for path in droidspaces_paths:
+			if os.path.exists(path):
+				return True
 
     def _is_wsl(self):
         """Checks if running in WSL (Windows Subsystem for Linux)"""
@@ -258,6 +272,7 @@ class PlatformDetector:
 
         names = {
             "termux": "📱 Termux (Android)",
+			"droidspaces": "📦 DroidSpaces Container"
             "wsl": "🪟 Windows Subsystem for Linux",
             "wsl2": "🪟 Windows Subsystem for Linux 2",
             "docker": "🐳 Docker Container",
@@ -272,11 +287,12 @@ class PlatformDetector:
 
     def is_mobile(self):
         """Checks if platform is mobile"""
-        return self.detect() == "termux"
+		mobile_platforms = ["termux", "droidspaces"]
+        return self.detect() in mobile_platforms
 
     def is_virtualized(self):
         """Checks if platform is virtualized"""
-        virtual_platforms = ["termux", "wsl", "wsl2", "docker", "vds"]
+        virtual_platforms = ["termux", "droidspaces", "wsl", "wsl2", "docker", "vds"]
         return self.detect() in virtual_platforms
 
     def is_desktop(self):
@@ -311,6 +327,11 @@ def get_platform_name():
 def is_termux():
     """Checks if running in Termux"""
     return get_platform() == "termux"
+
+
+def is_droidspaces():
+	"""checks if running in DroidSpaces container"""
+	return get_platform() == "droidspaces"
 
 
 def is_wsl():
